@@ -149,4 +149,39 @@ header {
   }
 }
 
+/* Work Experience */
+.work-exp > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  & > button {
+    color: white;
+    align-self: center;
+    background-color: transparent;
+    border: 2px solid white;
+    border-radius: 16px;
+    padding: 4px 8px;
+    transition: background-color 250ms ease-in-out;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #202020;
+    }
+  }
+}
+
+/* Technical Skills */
+.form > .technical-skills > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Other Skills */
+.form > .other-skills > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
