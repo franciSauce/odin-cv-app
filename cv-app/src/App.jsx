@@ -350,9 +350,25 @@ import {
             </ul>
           </section>
         </div>
+        <div className="actions">
+          <button className='download' onClick={
+              () => {
+                doc.html(document.querySelector('.curriculum-page'), {
+                  callback: function (doc) {
+                    if (doc.getNumberOfPages() > 1) doc.deletePage(doc.getNumberOfPages());
+                    doc.save('cv.pdf');
+                  },
+                  width: doc.internal.pageSize.getWidth(),
+                  windowWidth: document.querySelector('.curriculum-page').scrollWidth
+                });
+              }
+            }><Icon path={mdiDownload} size={1} color='white'/></button>
+            <button className='close' onClick={() => setPreview(false)}>
+               <Icon path={mdiClose} size={1} color='white'/>
+            </button>
+        </div>
       </section>
     </div>
-  )
-    
+  ) 
  }
 
