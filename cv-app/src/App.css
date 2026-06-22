@@ -185,3 +185,48 @@ header {
   align-items: center;
 }
 
+/* Form Actions */
+.form > .form-actions {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  background-color: #101010;
+  padding: 8px 16px;
+  justify-content: center;
+  display: none;
+}
+
+/* Curriculum */
+.curriculum {
+  padding: 48px 80px;
+  position: relative;
+
+  & > .actions {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    
+    & > .download {
+      padding: 0;
+      background-color: transparent;
+      border: 2px solid white;
+      padding: 4px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 150ms ease;
+      display: flex;
+      align-items: center;
+
+      &:hover {
+        transform: scale(1.1);
+        background-color: #202020;
+      }
+    }
+
+    & > .close {
+      display: none;
+      border-radius: 50%;
+    }
+  }
+}
+
