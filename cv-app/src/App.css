@@ -311,3 +311,73 @@ header {
     list-style: none;
   }
 }
+
+@media (max-width: 768px) {
+  #root {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .form {
+    padding-bottom: 0;
+  }
+
+  .form > .form-actions {
+    display: flex;
+
+    & > button {
+      color: white;
+      background-color: transparent;
+      border: 2px solid white;
+      border-radius: 16px;
+      padding: 4px 8px;
+      transition: background-color 250ms ease-in-out;
+    }
+  }
+
+  .curriculum {
+    padding: 24px 16px;
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+
+    &.active {
+      display: flex;
+      animation: slide-in 300ms ease;
+    }
+
+    & .actions {
+      position: static;
+      justify-content: center;
+      padding: 8px 0;
+      
+      & > .download {
+        position: static;
+        padding: 8px;
+        border: 2px solid white;
+      }
+
+      & > .close {
+        background-color: transparent;
+        padding: 8px;
+        border: 2px solid white;
+        display: block;
+      }
+    }
+  }
+
+  .curriculum-page {
+    font-size: 2vw;
+    padding: 3vw 4vw;
+
+    & .general-info {
+      margin-bottom: 6px;
+    }
+
+    & h2 {
+      margin-top: 0.5em;
+    }
+  }
+}
