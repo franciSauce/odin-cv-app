@@ -251,6 +251,36 @@ import {
             )}
             <button onClick={addWorkingExperience}>Add Experience</button>
           </Form>
+
+          {/* Technical Skills */}
+          <Form
+            className='technical-skills'
+            title='Technical Skills'
+            icon={mdiXml}
+            isActive={activeSections.includes(4)}
+            onClick={() => setActiveSections(
+            activeSections.includes(4) ? 
+              activeSections.filter(section => section !== 4) : 
+              [...activeSections, 4]
+          )}
+          >
+           {technicalSkills.map(skill =>
+              <Grp
+                className='tech-skills-container'
+                key={skill.id} receivedSkill={skill} 
+                updateSkills={updateTechnicalSkills}
+                onRemove={() => removeTechnicalSkills(skill.id)}
+                isActive={activeTechSkill === skill.id}
+                toggleActive={() => {
+                  activeTechSkill === skill.id ? setActiveTechSkill(null) : setActiveTechSkill(skill.id);
+              }}> 
+              </Grp>
+           )} 
+           <div className="actions">
+              <input type="text" id='input-skill-set'/>
+              <button onClick={() => addTechnicalSkills()}>Add More</button>
+           </div>
+          </Form>
       </section>
     </div>
   )
