@@ -1,0 +1,109 @@
+/* CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* Custom Styles */
+input {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: none;
+  transition: outline 50ms ease;
+  
+  &:focus {
+    outline: 2px solid white;
+  }
+}
+
+textarea {
+  scrollbar-width: thin;
+  border: none;
+  border-radius: 8px;
+  
+  &:focus {
+    outline: none;
+  }
+}
+
+.separator {
+  border: 1px solid white;
+  margin-inline: 1rem;
+  margin-block: 1rem;
+}
+
+:root {
+  font-family: 'Baloo 2';
+  scrollbar-width: thin;
+  background-color: #202020;
+  color: white;
+
+  --primary-btn-bg-color: #e8e8e8;
+  --hover-primary-btn-bg-color: #d8d8d8;
+}
+
+#root {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  grid-template-rows: auto 1fr;
+}
+
+header {
+  grid-column: 1 / -1;
+  padding: 4px 16px;
+  border-bottom: 1px solid #2f2f2f;
+  box-shadow: 12px 0 12px #0f0f0f;
+  color: #009688;
+  display: flex;
+  justify-content: center;
+}
+
+#root > section {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  height: 100%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 2rem;
+  direction: rtl;
+
+  & > * {
+    direction: ltr;
+  }
+}
+
+
