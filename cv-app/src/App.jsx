@@ -25,7 +25,7 @@ import {
 
   function handleInputGroupChange(e) {
     const mapper = {
-      full-name: 'fullName', 
+      fullName: 'fullName', 
       email: 'email',
       phone: 'phone',
       github: 'github',
@@ -36,7 +36,7 @@ import {
     const id = e.target.id;
     setGeneralInfo({...generalInfo, [mapper[id]]:e.target.value})
   }
-
+  // Educational Experience
   const [educationalXp, setEducationalXp] = useState(mockData.educationalXp);
   const [activeEduXp, setActiveEduXp] = useState(null);
 
@@ -64,6 +64,7 @@ import {
 
   function removeEducationalExperience(id) {setEducationalXp(educationalXp.filter(exp => exp.id !== id))};
 
+  // Working Experience
   const [workingXp, setWorkingXp] = useState(mockData.workingXp);
   const [activeWorkXp, setActiveXp] = useState(null);
 
@@ -92,7 +93,8 @@ import {
 
   function removeWorkingXp(id) {setWorkingXp(workingXp.filter(
     exp => exp.id !== id))};
-  
+
+  // Technical Skills
   const [technicalSkills, setTechnicalSkills] = useState(mockData.technicalSkills);
   const [activeTechSkill, setActiveTechSkill] = useState(null);
 
@@ -120,6 +122,7 @@ import {
 
   function removeTechnicalSkills(id) {setTechnicalSkills(technicalSkills.filter(skills => skills.id !== id))};
 
+  // Other Skills
   const [otherSkills, setOtherSkills] = useState(mockData.otherSkills);
   const [activeOtherSkill, setActiveOtherSkill] = useState(null);
 
@@ -147,6 +150,56 @@ import {
   }
 
   function removeOtherSkills(id) {setOtherSkills(otherSkills.filter(skills => skills.id !== id))};
+
+  const [preview, setPreview] = useState(false);
+
+  return (
+    <div>
+      <header>
+        <h1>C.V Application</h1>
+      </header>
+      <section className="form">
+        <Form
+          className='general-info'
+          title='General Information'
+          icon={mdiAccountCircle}
+          isActive={activeSections.includes(1)}
+          onClick={() => setActiveSections(
+            activeSections.includes(1) ? 
+              activeSections.filter(section => section !== 1) : 
+              [...activeSections, 1]
+          )}
+        >
+          <Grp
+            id="full-name" type="text" label="Full Name" 
+            value={generalInfo.fullName} onChange={handleInputGroupChange}>
+          </Grp>
+          <Grp
+            id="email" type="email" label="Email" 
+            value={generalInfo.email} onChange={handleInputGroupChange}>
+          </Grp>
+          <Grp
+            id="phone" type="tel" label="Phone Number"
+            value={generalInfo.phone} onChange={handleInputGroupChange}>
+          </Grp>
+          <Grp
+            id="github" type="text" label="GitHub"
+            value={generalInfo.github} onChange={handleInputGroupChange}>
+          </Grp>
+          <Grp
+            id="linkedin" type="text" label="LinkedIn"
+            value={generalInfo.linkedin} onChange={handleInputGroupChange}>
+          </Grp>
+          <Grp
+            id="portfolio" type="text" label="Portfolio"
+            value={generalInfo.portfolio} onChange={handleInputGroupChange}>
+          </Grp>
+          
+          
+        </Form>
+      </section>
+    </div>
+  )
     
  }
 
