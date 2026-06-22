@@ -42,7 +42,7 @@ import {
 
   function addEducationalExperience() {
     const newId = educationalXp.length === 0 ? 0 : educationalXp
-    [educationalXp.length - 1].id + 1
+    [educationalXp.length - 1].id + 1;
     setEducationalXp([
       ...educationalXp,
       {
@@ -56,14 +56,43 @@ import {
     setActiveEduXp(newId);
   }
 
-  function updateEducationalExperience(updateXp) {
+  function updateEducationalExperience(updatedXp) {
     setEducationalXp(educationalXp =>
-      educationalXp.map(e => e.id === updateXp.id ? updateXp : e)
+      educationalXp.map(e => e.id === updatedXp.id ? updatedXp : e)
     );
   }
 
   function removeEducationalExperience(id) {setEducationalXp(educationalXp.filter(exp => exp.id !== id))};
 
-  
+  const [workingXp, setWorkingXp] = useState(mockData.workingXp);
+  const [activeWorkXp, setActiveXp] = useState(null);
+
+  function addWorkingExperience() {
+    const newId = workingXp.length === 0 ? 0 : workingXp
+    [workingXp.length - 1].id + 1;
+    setWorkingXp([
+      ...workingXp,
+      {
+        id: newId,
+        companyName: '',
+        positionTitle: '',
+        responsibilities: '',
+        startDate: '',
+        endDate: '',
+      }
+    ]);
+    setActiveWorkXp(newId)
+  }
+
+  function updateWorkingXp(updatedXp) {
+    setWorkingXp(workingXp =>
+      workingXp.map(e => e.id === updatedXp.id ? updatedXp : e)
+    );
+  }
+
+  function removeWorkingXp(id) {setWorkingXp(workingXp.filter(
+    exp => exp.id !== id))};
+
+    
  }
 
