@@ -295,3 +295,19 @@ header {
     }
   }
 }
+
+.curriculum-page > .profile > p {
+  padding: 0 16px;
+}
+
+.curriculum-page > .educational-exp {
+  width: 100%;
+}
+
+.curriculum-page > .technical-skills,
+.curriculum-page > .other-skills {
+  & > ul {
+    padding: 0 16px;
+    list-style: none;
+  }
+}
