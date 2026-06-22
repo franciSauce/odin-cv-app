@@ -281,6 +281,37 @@ import {
               <button onClick={() => addTechnicalSkills()}>Add More</button>
            </div>
           </Form>
+
+          {/* Other Skills */}
+          <Form
+            className='other-skills'
+            title='Additional Information'
+            icon={mdiInformationOutline}
+            isActive={activeSections.includes(5)}
+            onClick={() => setActiveSections(
+              activeSections.includes(5) ? 
+               activeSections.filter(section => section !== 5) : 
+                [...activeSections, 5]
+          )}
+          >
+            {otherSkills.map(skill =>
+              <Grp
+                className='other-skills-container'
+                key={skill.id} receivedSkill={skill}
+                updateSkills={updateOtherSkills}
+                onRemove={() => removeOtherSkills(skill.id)}
+                isActive={activeOtherSkill === skill.id}
+                toggleActive={() => {
+                  activeOtherSkill === skill.id ? setActiveOtherSkill(null) : setActiveOtherSkill(skill.id);
+              }}>
+              </Grp>
+            )}
+            <div className="actions">
+                <input type="text" id='input-other-skill-set'/>
+                <button onClick={() => addOtherSkills()}>Add More</button>  
+            </div>
+          </Form>
+          
       </section>
     </div>
   )
