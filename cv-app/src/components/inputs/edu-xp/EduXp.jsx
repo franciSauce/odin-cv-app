@@ -3,7 +3,7 @@ import Icon from '@mdi/react';
 import { mdiCloseCircleOutline } from '@mdi/js';
 import Grp from '../grp/Grp';
 
-export default function EduXp({eduXp, onRemove, onChange, isActive, onClick}) {
+export default function InputEduXp({eduXp, onRemove, onChange, isActive, onClick}) {
     function handleInputChange(e) {
         const mapper = {
             'school-name': 'schoolName',

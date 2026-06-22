@@ -3,7 +3,7 @@ import Grp from '../grp/Grp';
 import Icon from '@mdi/react';
 import { mdiCloseCircleOutline } from '@mdi/js';
 
-export default function WorkXp({workXp, onRemove, onClick, isActive, onChange}) {
+export default function InputWorkXp({workXp, onRemove, onClick, isActive, onChange}) {
     function handleInputChange(e) {
         const mapper = {
             'company-name': 'companyName',
