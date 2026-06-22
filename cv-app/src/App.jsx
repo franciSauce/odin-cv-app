@@ -228,7 +228,29 @@ import {
             <button onClick={addEducationExperience}>Add Experience</button>
         </Form>
 
-        
+        {/* Work Experience */}
+        <Form
+          className='work-exp'
+          title='Work Experience'
+          icon={mdiBriefcase}
+          isActive={activeSections.includes(3)}
+          onClick={() => setActiveSections(
+            activeSections.includes(3) ? 
+              activeSections.filter(section => section !== 3) : 
+              [...activeSections, 3]
+          )}
+          >
+            {workingXp.map(exp =>
+              <Grp
+                key={exp.id} workExp={exp}
+                isActive={exp.id === activeWorkXp}
+                onClick={() => {activeWorkXp === exp.id ? setActiveWorkXp(null) : setActiveWorkXp(exp.id)}}
+                onChange={updateWorkingExperience}
+                onRemove={() => removeWorkingExperience(exp.id)}>
+              </Grp>
+            )}
+            <button onClick={addWorkingExperience}>Add Experience</button>
+          </Form>
       </section>
     </div>
   )
