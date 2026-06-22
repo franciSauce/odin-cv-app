@@ -1,3 +1,4 @@
+/* eslint-disable no-unexpected-multiline */
 import "./App.css"
 import { useState } from "react"
 import Icon from "@mdi/react"
@@ -40,9 +41,9 @@ import {
   const [educationalXp, setEducationalXp] = useState(mockData.educationalXp);
   const [activeEduXp, setActiveEduXp] = useState(null);
 
-  function addEducationalExperience() {
+  function addEducationExperience() {
     const newId = educationalXp.length === 0 ? 0 : educationalXp
-    [educationalXp.length - 1].id + 1;
+    [educationalXp.length - 1].id + 1
     setEducationalXp([
       ...educationalXp,
       {
@@ -56,17 +57,17 @@ import {
     setActiveEduXp(newId);
   }
 
-  function updateEducationalExperience(updatedXp) {
+  function updateEducationExperience(updatedXp) {
     setEducationalXp(educationalXp =>
       educationalXp.map(e => e.id === updatedXp.id ? updatedXp : e)
     );
   }
 
-  function removeEducationalExperience(id) {setEducationalXp(educationalXp.filter(exp => exp.id !== id))};
+  function removeEducationExperience(id) {setEducationalXp(educationalXp.filter(exp => exp.id !== id))};
 
   // Working Experience
   const [workingXp, setWorkingXp] = useState(mockData.workingXp);
-  const [activeWorkXp, setActiveXp] = useState(null);
+  const [activeWorkXp, setActiveWorkXp] = useState(null);
 
   function addWorkingExperience() {
     const newId = workingXp.length === 0 ? 0 : workingXp
@@ -85,13 +86,13 @@ import {
     setActiveWorkXp(newId)
   }
 
-  function updateWorkingXp(updatedXp) {
+  function updateWorkingExperience(updatedXp) {
     setWorkingXp(workingXp =>
       workingXp.map(e => e.id === updatedXp.id ? updatedXp : e)
     );
   }
 
-  function removeWorkingXp(id) {setWorkingXp(workingXp.filter(
+  function removeWorkingExperience(id) {setWorkingXp(workingXp.filter(
     exp => exp.id !== id))};
 
   // Technical Skills
@@ -194,9 +195,40 @@ import {
             id="portfolio" type="text" label="Portfolio"
             value={generalInfo.portfolio} onChange={handleInputGroupChange}>
           </Grp>
-          
-          
+          <div className="input-group">
+            <label htmlFor="profile">Profile</label>
+            <textarea 
+              id="profile" 
+              value={generalInfo.profile} onChange={handleInputGroupChange}>
+            </textarea>
+          </div>
         </Form>
+
+        {/* Educational Experience */}
+        <Form
+          className='educational-exp' 
+          title='Educational Experience'
+          icon={mdiSchool}
+          isActive={activeSections.includes(2)}
+          onClick={() => setActiveSections(
+            activeSections.includes(2) ? 
+              activeSections.filter(section => section !== 2) : 
+              [...activeSections, 2]
+          )}
+          >
+            {educationalXp.map(exp =>
+              <Grp
+                key={exp.id} eduXp={exp}
+                isActive={activeEduXp === exp.id}
+                onClick={() => {activeEduXp === exp.id ? setActiveEduXp(null) : setActiveEduXp(exp.id)}}
+                onChange={updateEducationExperience}
+                onRemove={() => removeEducationExperience(exp.id)}>
+              </Grp>
+            )}
+            <button onClick={addEducationExperience}>Add Experience</button>
+        </Form>
+
+        
       </section>
     </div>
   )
