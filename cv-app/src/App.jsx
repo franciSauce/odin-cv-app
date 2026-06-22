@@ -1,122 +1,69 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import "./App.css"
+import { useState } from "react"
+import Icon from "@mdi/react"
+import Form from "./components/form/Form"
+import Grp from "./components/inputs/grp/Grp"
+import InputEduXp from "./components/inputs/edu-xp/EduXp"
+import EduXp from "./components/edu-xp/EduXp"
+import InputWorkXp from "./components/inputs/work-xp/WorkXp"
+import WorkXp from "./components/work-xp/WorkXp"
+import Skills from "./components/inputs/skills/Skills"
+import { 
+  mdiEmail, mdiPhone, mdiGithub,
+  mdiLinkedin, mdiWeb, mdiDownload,
+  mdiClose, mdiAccountCircle, mdiSchool,
+  mdiBriefcase, mdiXml, mdiInformationOutline
+ } from "@mdi/js"
+ import jsPDF from "jspdf"
+ import mockData from "./mockData.json"
 
-function App() {
-  const [count, setCount] = useState(0)
+ function App() {
+  const doc = new jsPDF();
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+  const [generalInfo, setGeneralInfo] = useState(mockData.generalInfo);
+  const [activeSections, setActiveSections] = useState([]);
 
-      <div className="ticks"></div>
+  function handleInputGroupChange(e) {
+    const mapper = {
+      full-name: 'fullName', 
+      email: 'email',
+      phone: 'phone',
+      github: 'github',
+      linkedin: 'linkedin',
+      portfolio: 'portfolio',
+      profile: 'profile'
+    };
+    const id = e.target.id;
+    setGeneralInfo({...generalInfo, [mapper[id]]:e.target.value})
+  }
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+  const [educationalXp, setEducationalXp] = useState(mockData.educationalXp);
+  const [activeEduXp, setActiveEduXp] = useState(null);
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
+  function addEducationalExperience() {
+    const newId = educationalXp.length === 0 ? 0 : educationalXp
+    [educationalXp.length - 1].id + 1
+    setEducationalXp([
+      ...educationalXp,
+      {
+        id: newId,
+        schoolName: '',
+        titleOfStudy: '',
+        startDate: '',
+        endDate: '',
+      }
+    ]);
+    setActiveEduXp(newId);
+  }
 
-export default App
+  function updateEducationalExperience(updateXp) {
+    setEducationalXp(educationalXp =>
+      educationalXp.map(e => e.id === updateXp.id ? updateXp : e)
+    );
+  }
+
+  function removeEducationalExperience(id) {setEducationalXp(educationalXp.filter(exp => exp.id !== id))};
+
+  
+ }
+
