@@ -119,6 +119,34 @@ import {
   }
 
   function removeTechnicalSkills(id) {setTechnicalSkills(technicalSkills.filter(skills => skills.id !== id))};
+
+  const [otherSkills, setOtherSkills] = useState(mockData.otherSkills);
+  const [activeOtherSkill, setActiveOtherSkill] = useState(null);
+
+  function addOtherSkills() {
+    const newId = otherSkills.length === 0 ? 0 : otherSkills[otherSkills.length - 1].id + 1;
+    const input = document.querySelector("#input-other-skill-set");
+    const newName = input.value;
+    if (!input.value) return;
+    input.value = '';
+    setOtherSkills([
+      ...otherSkills,
+      {
+        id: newId,
+        name: newName,
+        list: [],
+      },
+    ])
+    console.log('otherSkills after add:', [...otherSkills, { id: newId, name: newName, list: [] }]);
+  }
+
+  function updateOtherSkills(updatedSkill) {
+    setOtherSkills(prevSet => 
+      prevSet.map(skill => skill.id === updatedSkill.id ? updatedSkill : skill)
+    );
+  }
+
+  function removeOtherSkills(id) {setOtherSkills(otherSkills.filter(skills => skills.id !== id))};
     
  }
 
