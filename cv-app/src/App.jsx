@@ -18,7 +18,7 @@ import {
  import jsPDF from "jspdf"
  import mockData from "./mockData.json"
 
- function App() {
+ export default function App() {
   const doc = new jsPDF();
 
   const [generalInfo, setGeneralInfo] = useState(mockData.generalInfo);
@@ -217,13 +217,13 @@ import {
           )}
           >
             {educationalXp.map(exp =>
-              <Grp
+              <InputEduXp
                 key={exp.id} eduXp={exp}
                 isActive={activeEduXp === exp.id}
                 onClick={() => {activeEduXp === exp.id ? setActiveEduXp(null) : setActiveEduXp(exp.id)}}
                 onChange={updateEducationExperience}
                 onRemove={() => removeEducationExperience(exp.id)}>
-              </Grp>
+              </InputEduXp>
             )}
             <button onClick={addEducationExperience}>Add Experience</button>
         </Form>
@@ -241,13 +241,13 @@ import {
           )}
           >
             {workingXp.map(exp =>
-              <Grp
+              <InputWorkXp
                 key={exp.id} workExp={exp}
                 isActive={exp.id === activeWorkXp}
                 onClick={() => {activeWorkXp === exp.id ? setActiveWorkXp(null) : setActiveWorkXp(exp.id)}}
                 onChange={updateWorkingExperience}
                 onRemove={() => removeWorkingExperience(exp.id)}>
-              </Grp>
+              </InputWorkXp>
             )}
             <button onClick={addWorkingExperience}>Add Experience</button>
           </Form>
@@ -265,7 +265,7 @@ import {
           )}
           >
            {technicalSkills.map(skill =>
-              <Grp
+              <Skills
                 className='tech-skills-container'
                 key={skill.id} receivedSkill={skill} 
                 updateSkills={updateTechnicalSkills}
@@ -274,7 +274,7 @@ import {
                 toggleActive={() => {
                   activeTechSkill === skill.id ? setActiveTechSkill(null) : setActiveTechSkill(skill.id);
               }}> 
-              </Grp>
+              </Skills>
            )} 
            <div className="actions">
               <input type="text" id='input-skill-set'/>
@@ -295,7 +295,7 @@ import {
           )}
           >
             {otherSkills.map(skill =>
-              <Grp
+              <Skills
                 className='other-skills-container'
                 key={skill.id} receivedSkill={skill}
                 updateSkills={updateOtherSkills}
@@ -304,7 +304,7 @@ import {
                 toggleActive={() => {
                   activeOtherSkill === skill.id ? setActiveOtherSkill(null) : setActiveOtherSkill(skill.id);
               }}>
-              </Grp>
+              </Skills>
             )}
             <div className="actions">
                 <input type="text" id='input-other-skill-set'/>
@@ -371,4 +371,5 @@ import {
     </div>
   ) 
  }
+ 
 
