@@ -325,7 +325,30 @@ import {
             {generalInfo.linkedin && <a href={generalInfo.linkedin} target="_blank" rel="noopener noreferrer"><Icon path={mdiLinkedin} size={0.5}/>LinkedIn</a>}
             {generalInfo.portfolio && <a href={generalInfo.portfolio} target="_blank" rel="noopener noreferrer"><Icon path={mdiWeb} size={0.5}/>Portfolio</a>}
           </section>
-          
+          <h2>Profile</h2>
+          <section className="profile">
+            {generalInfo.profile && <p className='profile'>{generalInfo.profile}</p>}
+          </section>
+          {educationalXp.length > 0 && <h2>Educational Experience</h2>}
+          <section className="educational-exp">
+            {educationalXp.map(exp => <EduXp key={exp.id} exp={exp}/>)}
+          </section>
+          {workingXp.length > 0 && <h2>Working Experience</h2>}
+          <section className='working-exp'>
+            {workingXp.map(exp => <WorkXp key={exp.id} exp={exp}/>)}
+          </section>
+          {technicalSkills.length > 0 && <h2>Technical Skills</h2>}
+          <section className='technical-skills'>
+            <ul>
+              {technicalSkills.map(skill => <li key={skill.id}><b>{skill.name}</b>: {skill.list.join(', ')}</li>)}
+            </ul>
+          </section>
+          {otherSkills.length > 0 && <h2>Additional Information</h2>}
+          <section className='other-skills'>
+            <ul>
+              {otherSkills.map(skill => <li key={skill.id}><b>{skill.name}</b>: {skill.list.join(', ')}</li>)}
+            </ul>
+          </section>
         </div>
       </section>
     </div>
