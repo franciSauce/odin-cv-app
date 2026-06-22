@@ -92,7 +92,33 @@ import {
 
   function removeWorkingXp(id) {setWorkingXp(workingXp.filter(
     exp => exp.id !== id))};
+  
+  const [technicalSkills, setTechnicalSkills] = useState(mockData.technicalSkills);
+  const [activeTechSkill, setActiveTechSkill] = useState(null);
 
+  function addTechnicalSkills() {
+    const newId = technicalSkills.length === 0 ? 0 : technicalSkills[technicalSkills.length - 1].id + 1;
+    const input = document.querySelector('#input-skill-set');
+    const newName = input.value;
+    if (!input.value) return;
+    input.value = '';
+    setTechnicalSkills([
+      ...technicalSkills,
+      {
+        id: newId,
+        name: newName,
+        list: []
+      }
+    ])
+  }
+
+  function updateTechnicalSkills(updatedSkill) {
+    setTechnicalSkills(prevSet =>
+      prevSet.map(skill => skill.id === updatedSkill.id ? updatedSkill : skill)
+    );
+  }
+
+  function removeTechnicalSkills(id) {setTechnicalSkills(technicalSkills.filter(skills => skills.id !== id))};
     
  }
 
