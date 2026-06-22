@@ -311,7 +311,22 @@ import {
                 <button onClick={() => addOtherSkills()}>Add More</button>  
             </div>
           </Form>
+          <div className="form-actions">
+            <button onClick={() => {preview ? setPreview(false) : setPreview(true)}}>Show Preview</button>
+          </div>
+      </section>
+      <section>
+        <div className="curriculum-page">
+          <h1 className="full-name">{generalInfo.fullName}</h1>
+          <section className="general-info">
+            {generalInfo.email && <p className='email'><Icon path={mdiEmail} size={0.5}/>{generalInfo.email}</p>}
+            {generalInfo.phone && <p className='phone'><Icon path={mdiPhone} size={0.5}/>{generalInfo.phone}</p>}
+            {generalInfo.github && <a href={generalInfo.github} target="_blank" rel="noopener noreferrer"><Icon path={mdiGithub} size={0.5}/>GitHub</a>}
+            {generalInfo.linkedin && <a href={generalInfo.linkedin} target="_blank" rel="noopener noreferrer"><Icon path={mdiLinkedin} size={0.5}/>LinkedIn</a>}
+            {generalInfo.portfolio && <a href={generalInfo.portfolio} target="_blank" rel="noopener noreferrer"><Icon path={mdiWeb} size={0.5}/>Portfolio</a>}
+          </section>
           
+        </div>
       </section>
     </div>
   )
