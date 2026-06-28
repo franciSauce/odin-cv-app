@@ -331,11 +331,11 @@ import {
           </section>
           {educationalXp.length > 0 && <h2>Educational Experience</h2>}
           <section className="educational-exp">
-            {educationalXp.map(exp => <EduXp key={exp.id} exp={exp}/>)}
+            {educationalXp.map(exp => <EduXp key={exp.id} xp={exp}/>)}
           </section>
           {workingXp.length > 0 && <h2>Working Experience</h2>}
           <section className='working-exp'>
-            {workingXp.map(exp => <WorkXp key={exp.id} exp={exp}/>)}
+            {workingXp.map(exp => <WorkXp key={exp.id} xp={exp}/>)}
           </section>
           {technicalSkills.length > 0 && <h2>Technical Skills</h2>}
           <section className='technical-skills'>
