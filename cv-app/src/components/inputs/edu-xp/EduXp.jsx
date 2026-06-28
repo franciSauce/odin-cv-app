@@ -1,5 +1,5 @@
 import './EduXp.css';
-import Icon from '@mdi/react';
+import { Icon } from '@mdi/react';
 import { mdiCloseCircleOutline } from '@mdi/js';
 import Grp from '../grp/Grp';
 

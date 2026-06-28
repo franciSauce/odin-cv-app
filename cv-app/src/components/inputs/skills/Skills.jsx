@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import { mdiArrowRightDropCircleOutline, mdiCloseCircleOutline, mdiPlus, mdiClose } from '@mdi/js';
-import Icon from '@mdi/react';
+import { Icon } from '@mdi/react';
 import './Skills.css'
 
 export default function Skills({receivedSkill, updateSkills, onRemove, isActive, toggleActive, className}) {

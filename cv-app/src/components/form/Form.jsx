@@ -1,5 +1,5 @@
 import './Form.css';
-import Icon from '@mdi/react';
+import { Icon } from '@mdi/react';
 
 export default function Form({className, title, children, isActive, onClick, icon}) {
     return (

@@ -1,7 +1,7 @@
 /* eslint-disable no-unexpected-multiline */
 import "./App.css"
 import { useState } from "react"
-import Icon from "@mdi/react"
+import { Icon } from "@mdi/react"
 import Form from "./components/form/Form"
 import Grp from "./components/inputs/grp/Grp"
 import InputEduXp from "./components/inputs/edu-xp/EduXp"

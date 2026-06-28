@@ -1,6 +1,6 @@
 import './WorkXp.css';
 import Grp from '../grp/Grp';
-import Icon from '@mdi/react';
+import { Icon } from '@mdi/react';
 import { mdiCloseCircleOutline } from '@mdi/js';
 
 export default function InputWorkXp({workXp, onRemove, onClick, isActive, onChange}) {
