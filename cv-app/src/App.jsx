@@ -242,7 +242,7 @@ import {
           >
             {workingXp.map(exp =>
               <InputWorkXp
-                key={exp.id} workExp={exp}
+                key={exp.id} workXp={exp}
                 isActive={exp.id === activeWorkXp}
                 onClick={() => {activeWorkXp === exp.id ? setActiveWorkXp(null) : setActiveWorkXp(exp.id)}}
                 onChange={updateWorkingExperience}
