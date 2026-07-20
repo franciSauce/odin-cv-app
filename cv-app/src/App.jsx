@@ -12,7 +12,7 @@ import Skills from "./components/inputs/skills/Skills"
 import { 
   mdiEmail, mdiPhone, mdiGithub,
   mdiLinkedin, mdiWeb, mdiDownload,
-  mdiClose, mdiAccountCircle, mdiSchool,
+  mdiAccountCircle, mdiSchool,
   mdiBriefcase, mdiXml, mdiInformationOutline
  } from "@mdi/js"
  import jsPDF from "jspdf"
@@ -151,8 +151,6 @@ import {
   }
 
   function removeOtherSkills(id) {setOtherSkills(otherSkills.filter(skills => skills.id !== id))};
-
-  const [preview, setPreview] = useState(false);
 
   return (
     <div>
@@ -312,10 +310,19 @@ import {
             </div>
           </Form>
           <div className="form-actions">
-            <button onClick={() => {preview ? setPreview(false) : setPreview(true)}}>Show Preview</button>
+            <button onClick={() => {
+                doc.html(document.querySelector('.curriculum-page'), {
+                  callback: function (doc) {
+                    if (doc.getNumberOfPages() > 1) doc.deletePage(doc.getNumberOfPages());
+                    doc.save('cv.pdf');
+                  },
+                  width: doc.internal.pageSize.getWidth(),
+                  windowWidth: document.querySelector('.curriculum-page').scrollWidth
+                });
+              }}>Download PDF</button>
           </div>
       </section>
-      <section>
+      <section className="preview-section">
         <div className="curriculum-page">
           <h1 className="full-name">{generalInfo.fullName}</h1>
           <section className="general-info">
@@ -331,11 +338,11 @@ import {
           </section>
           {educationalXp.length > 0 && <h2>Educational Experience</h2>}
           <section className="educational-exp">
-            {educationalXp.map(exp => <EduXp key={exp.id} xp={exp}/>)}
+            {educationalXp.map(exp => <EduXp key={exp.id} eduXp={exp}/>)}
           </section>
           {workingXp.length > 0 && <h2>Working Experience</h2>}
           <section className='working-exp'>
-            {workingXp.map(exp => <WorkXp key={exp.id} xp={exp}/>)}
+            {workingXp.map(exp => <WorkXp key={exp.id} workXp={exp}/>) }
           </section>
           {technicalSkills.length > 0 && <h2>Technical Skills</h2>}
           <section className='technical-skills'>
@@ -349,23 +356,6 @@ import {
               {otherSkills.map(skill => <li key={skill.id}><b>{skill.name}</b>: {skill.list.join(', ')}</li>)}
             </ul>
           </section>
-        </div>
-        <div className="actions">
-          <button className='download' onClick={
-              () => {
-                doc.html(document.querySelector('.curriculum-page'), {
-                  callback: function (doc) {
-                    if (doc.getNumberOfPages() > 1) doc.deletePage(doc.getNumberOfPages());
-                    doc.save('cv.pdf');
-                  },
-                  width: doc.internal.pageSize.getWidth(),
-                  windowWidth: document.querySelector('.curriculum-page').scrollWidth
-                });
-              }
-            }><Icon path={mdiDownload} size={1} color='white'/></button>
-            <button className='close' onClick={() => setPreview(false)}>
-               <Icon path={mdiClose} size={1} color='white'/>
-            </button>
         </div>
       </section>
     </div>
