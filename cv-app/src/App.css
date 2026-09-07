@@ -196,6 +196,8 @@ textarea {
 .form-actions {
   position: sticky;
   bottom: 0;
+  flex: 0 0 auto;
+  min-height: max-content;
   background-color: #181818;
   padding: 16px;
   display: flex;
